@@ -330,8 +330,8 @@
     </div>
     <p class="lead">Escolha o dia e a hora que funcionam pra você. O atendimento é de segunda a sábado, das 09:00 às 20:30, e cada horário dura 30 minutos.</p>
     <div class="bookcard">
-      <p id="booktext">Toque no botão, escolha o horário livre e confirme. <strong>Pronto — seu horário fica reservado na agenda do Weverton.</strong></p>
-      <a class="bigbtn btn-gold" href="https://calendly.com/weverton-reserva1030/30min">
+      <p id="booktext">Escolha o dia e o horário livre no calendário abaixo e confirme, sem sair desta página. <strong>Pronto — seu horário fica reservado na agenda do Weverton.</strong></p>
+      <!-- Calendly inline widget begin --> <div class="calendly-inline-widget" data-url="https://calendly.com/weverton-reserva1030/30min" style="min-width:320px;height:700px;"></div> <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script> <!-- Calendly inline widget end --> <p class="booknote">Se o calendário acima não carregar, use o botão abaixo:</p> <a class="bigbtn btn-gold" href="https://calendly.com/weverton-reserva1030/30min">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         Marcar meu horário
       </a>
@@ -342,7 +342,7 @@
           <button type="button" class="copybtn" data-copy="https://calendly.com/weverton-reserva1030/30min">Copiar</button>
         </div>
       </div>
-      <p class="booknote">O agendamento abre na tela do Calendly: <strong>escolha o dia e o horário e confirme</strong>. Depois é só voltar aqui pro passo 3 e avisar seu corte no WhatsApp.</p>
+      <p class="booknote">Você agenda aqui mesmo, sem sair desta página: <strong>escolha o dia e o horário e confirme</strong>. Depois é só voltar aqui pro passo 3 e avisar seu corte no WhatsApp.</p>
     </div>
   </section>
 
@@ -522,8 +522,8 @@ function renderDock(){
   document.getElementById("whatsbtn").href = whatsHref();
   document.getElementById("msgpreview").textContent = "“"+whatsMsg()+"”";
   document.getElementById("booktext").innerHTML = state.chosen
-    ? 'Você escolheu o <strong>corte nº '+state.chosen.n+' — '+esc(state.chosen.name)+'</strong>. Agora toque no botão, escolha o horário livre e confirme. <strong>Seu horário fica reservado na agenda do Weverton.</strong>'
-    : 'Toque no botão, escolha o horário livre e confirme. <strong>Pronto — seu horário fica reservado na agenda do Weverton.</strong>';
+    ? 'Você escolheu o <strong>corte nº '+state.chosen.n+' — '+esc(state.chosen.name)+'</strong>. Agora Escolha o dia e o horário livre no calendário abaixo e confirme, sem sair desta página. <strong>Seu horário fica reservado na agenda do Weverton.</strong>'
+    : 'Escolha o dia e o horário livre no calendário abaixo e confirme, sem sair desta página. <strong>Pronto — seu horário fica reservado na agenda do Weverton.</strong>';
 }
 
 function renderAll(){ renderFaces(); renderDesires(); renderGrid(); renderDock(); }
