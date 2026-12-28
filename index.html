@@ -57,6 +57,15 @@
   }
   .steps b{color:var(--gold);font-family:"Barlow Condensed",sans-serif;font-size:22px;display:block;line-height:1}
   .steps{padding:0;margin-left:0}
+  .herocta{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    max-width:520px;margin-top:20px;padding:16px 18px;border-radius:16px;
+    background:var(--gold);color:var(--ink);text-decoration:none;
+    font-family:"Barlow Condensed",sans-serif;font-size:27px;font-weight:700;line-height:1.1;letter-spacing:.02em;
+  }
+  .herocta:active{background:var(--gold2)}
+  .herocta small{font-family:"Barlow",sans-serif;font-size:14.5px;font-weight:600;letter-spacing:0;opacity:.75}
+  #passo2{scroll-margin-top:12px}
 
   /* ---------- Seções ---------- */
   section{padding:30px 0 6px}
@@ -166,6 +175,28 @@
   .btn-gold:active{background:var(--gold2)}
   .btn-whats{background:var(--whats);color:#06280f}
   .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+  /* ---------- Preços ---------- */
+  .prices{margin-top:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .prices h3{margin:0}
+  .prices .pnote{color:var(--dim);margin:4px 0 0;font-size:15.5px}
+  .pricelist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:0}
+  @media(min-width:720px){.pricelist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}}
+  .pricelist li{
+    display:flex;align-items:baseline;gap:10px;padding:11px 0;
+    border-top:1px solid var(--border);
+  }
+  .pricelist .pname{font-weight:600}
+  .pricelist .pname small{display:block;color:var(--muted);font-weight:500;font-size:14px;line-height:1.3}
+  .pricelist .dots{flex:1;border-bottom:2px dotted var(--border);transform:translateY(-4px);min-width:16px}
+  .pricelist .pval{font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:700;color:var(--gold2);white-space:nowrap;line-height:1}
+
+  /* ---------- Perguntas rápidas ---------- */
+  .faq{display:grid;gap:10px;margin-top:16px}
+  @media(min-width:720px){.faq{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .faq article{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+  .faq h3{margin:0;font-size:24px;line-height:1.05}
+  .faq p{color:var(--dim);margin:7px 0 0;font-size:15.5px}
+  .faq a{color:var(--gold2);font-weight:700;text-underline-offset:3px}
   footer{padding:34px 0 10px;color:var(--muted);font-size:15px;text-align:center}
   footer .cond{font-size:22px;color:var(--dim)}
 
@@ -232,6 +263,7 @@
       <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> R. Paulo Frontin, 845 · Alto Umuarama, Uberlândia</span>
       <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></svg> Barbeiro: Weverton</span>
     </div>
+    <a class="herocta" href="#passo2">Marcar horário <small>ir direto ao calendário ↓</small></a>
     <ol class="steps">
       <li><b>1</b> Escolha seu corte</li>
       <li><b>2</b> Marque seu horário</li>
@@ -285,11 +317,46 @@
     </div>
     <p class="lead">Escolha o dia e o horário ideal para você. O atendimento é de segunda a sábado, das 09:00 às 20:30.</p>
     <p class="chosenline" id="chosenline"></p>
+
+    <div class="prices">
+      <h3>Preços</h3>
+      <p class="pnote">Confira antes de marcar — você escolhe o serviço, já com o preço, ao confirmar no calendário logo abaixo.</p>
+      <ul class="pricelist">
+        <li><span class="pname">Cabelo</span><span class="dots"></span><span class="pval">R$ 40</span></li>
+        <li><span class="pname">Cabelo e barba</span><span class="dots"></span><span class="pval">R$ 80</span></li>
+        <li><span class="pname">Sobrancelha</span><span class="dots"></span><span class="pval">R$ 20</span></li>
+        <li><span class="pname">Cabelo e sobrancelha</span><span class="dots"></span><span class="pval">R$ 60</span></li>
+        <li><span class="pname">Cabelo + barba + sobrancelha</span><span class="dots"></span><span class="pval">R$ 90</span></li>
+        <li><span class="pname">Selagem</span><span class="dots"></span><span class="pval">R$ 100</span></li>
+        <li><span class="pname">Nevou<small>descolorido</small></span><span class="dots"></span><span class="pval">R$ 150</span></li>
+        <li><span class="pname">Completo<small>cabelo, barba, sobrancelha e selagem</small></span><span class="dots"></span><span class="pval">R$ 200</span></li>
+      </ul>
+    </div>
+
     <div class="calendarframe">
       <div class="calendly-inline-widget" data-url="https://calendly.com/weverton-reserva1030/30min?hide_gdpr_banner=1&amp;background_color=14120e&amp;text_color=f5efe2&amp;primary_color=e8b73a" aria-label="Calendário para marcar horário"></div>
     </div>
     <p class="calendarfallback">Não carregou? <a href="https://calendly.com/weverton-reserva1030/30min">Toque aqui</a></p>
     <p class="whatsnote">Depois de confirmar, se quiser avisar o corte escolhido, toque no botão do WhatsApp no canto da tela.</p>
+  </section>
+
+  <!-- PERGUNTAS RÁPIDAS -->
+  <section aria-label="Perguntas rápidas">
+    <h2>Perguntas <span class="gold">rápidas</span></h2>
+    <div class="faq">
+      <article>
+        <h3>Preciso chegar antes?</h3>
+        <p>Chegue uns minutinhos antes do horário marcado, pra começar sem correria.</p>
+      </article>
+      <article>
+        <h3>Preciso remarcar ou cancelar?</h3>
+        <p>É pelo link que chega no e-mail de confirmação da sua marcação — sem precisar ligar.</p>
+      </article>
+      <article>
+        <h3>Ficou alguma dúvida?</h3>
+        <p>Chama no <a href="https://wa.me/5534993064499?text=Oi!%20Tenho%20uma%20d%C3%BAvida%20sobre%20marcar%20um%20hor%C3%A1rio%20na%20S%C3%A9rgio%20Barbearia.">WhatsApp</a> que a gente responde por lá.</p>
+      </article>
+    </div>
   </section>
 
   <footer>
