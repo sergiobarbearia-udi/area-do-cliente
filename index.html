@@ -1058,6 +1058,40 @@ renderAll();
       var anchor = faq ? faq.parentNode : document.querySelector("footer");
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(section, anchor);
     }
+    /* Ordem das informações escolhida no painel. Se algo não bater,
+       a página fica na ordem atual (nada some, nada quebra). */
+    try {
+      var order = (site.sectionOrder || []).filter(function (id) {
+        return ["marcacao", "cortes", "galeria", "avaliacoes", "perguntas", "indicacao"]
+          .indexOf(id) !== -1;
+      });
+      var sectionOf = function (sel) {
+        var el = document.querySelector(sel);
+        return el ? (el.tagName === "SECTION" ? el : el.closest("section")) : null;
+      };
+      var byId = {
+        marcacao: document.getElementById("passo2"),
+        cortes: document.getElementById("passo1"),
+        galeria: document.getElementById("painel-galeria"),
+        avaliacoes: sectionOf(".reviews"),
+        perguntas: sectionOf(".faq"),
+        indicacao: sectionOf(".sharecard")
+      };
+      var wanted = order.map(function (id) { return byId[id]; })
+        .filter(function (el) { return !!el; });
+      var main = document.querySelector("main.wrap") || document.querySelector("main");
+      var footer = main ? main.querySelector("footer") : null;
+      if (main && wanted.length > 1 &&
+          wanted.every(function (el) { return el.parentNode === main; })) {
+        var current = Array.prototype.filter.call(main.children, function (el) {
+          return wanted.indexOf(el) !== -1;
+        });
+        var same = current.length === wanted.length &&
+          current.every(function (el, i) { return el === wanted[i]; });
+        if (!same)
+          wanted.forEach(function (el) { main.insertBefore(el, footer); });
+      }
+    } catch (e) { /* ordem atual mantida */ }
   }
   fetch(CONFIG_URL, { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("config"); return r.json(); })
