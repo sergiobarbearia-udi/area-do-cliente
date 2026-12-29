@@ -863,5 +863,207 @@ document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeShee
 
 renderAll();
 </script>
+<script>
+/* Ligação com o painel da Sérgio Barbearia: textos, preços, promoção, fotos,
+   WhatsApp, horários e abrir/pausar marcações são editados no painel e
+   aparecem aqui. Se a ligação falhar, a página continua como está. */
+(function () {
+  var CONFIG_URL = "https://painel-sergio-barbearia.vercel.app/api/public-config";
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function money(v) {
+    var n = Number(v) || 0;
+    return "R$ " + (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(".", ","));
+  }
+  function hhmm(m) {
+    return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  }
+  function setText(sel, text) {
+    if (!text) return;
+    var el = document.querySelector(sel);
+    if (el) el.textContent = text;
+  }
+  function goldTitle(sel, text) {
+    if (!text) return;
+    var el = document.querySelector(sel);
+    if (!el) return;
+    var words = String(text).trim().split(/\s+/);
+    if (words.length > 1) {
+      var last = words.pop();
+      el.innerHTML = esc(words.join(" ")) + ' <span class="gold">' + esc(last) + "</span>";
+    } else el.textContent = text;
+  }
+  function apply(cfg) {
+    var site = cfg.site || {}, c = site.content || {}, hours = cfg.hours || {};
+    /* Textos */
+    setText(".hero .kicker", c.heroKicker);
+    goldTitle(".hero h1", c.heroTitle);
+    setText(".hero .sub", c.heroSubtitle);
+    setText(".hero .optionalnote p", c.heroNote);
+    goldTitle("#passo2 .stephead h2", site.headline);
+    if (site.subheadline && site.subheadline.indexOf("Atendimento de segunda a sábado") === -1)
+      setText("#passo2 .lead", site.subheadline);
+    setText(".prices h3", c.pricesTitle);
+    setText(".prices .pnote", c.pricesNote);
+    setText(".calnote p", c.optionalNote);
+    setText(".whatsnote", c.whatsNote);
+    goldTitle("#passo1 .stephead h2", c.cutsTitle);
+    setText("#passo1 .lead", c.cutsLead);
+    /* Promoção em destaque */
+    if (cfg.promoText) {
+      var promo = document.createElement("p");
+      promo.id = "painel-promo";
+      promo.textContent = cfg.promoText;
+      promo.setAttribute("style", "display:inline-block;margin:14px 0 0;padding:10px 18px;border-radius:999px;" +
+        "background:linear-gradient(120deg,#f5c518,#e8b73a);color:#171200;font-weight:800");
+      var lead = document.querySelector("#passo2 .lead");
+      if (lead && lead.parentNode) lead.parentNode.insertBefore(promo, lead.nextSibling);
+    }
+    /* Preços e serviços */
+    var pricesBox = document.querySelector(".prices");
+    if (pricesBox) {
+      if (site.showPrices === false) pricesBox.style.display = "none";
+      else if (cfg.services && cfg.services.length) {
+        var list = pricesBox.querySelector(".pricelist");
+        if (list) list.innerHTML = cfg.services.map(function (sv) {
+          var sub = sv.description ? "<small>" + esc(sv.description) + "</small>"
+            : (sv.promo ? "<small>promoção</small>" : "");
+          return '<li><span class="pname">' + esc(sv.name) + sub +
+            '</span><span class="dots"></span><span class="pval">' + money(sv.price) + "</span></li>";
+        }).join("");
+      }
+    }
+    /* Horários exibidos */
+    if (hours.openMin != null && hours.closeMin != null) {
+      var days = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+      var work = (hours.workDays || [1, 2, 3, 4, 5, 6]).map(function (d) { return days[d]; }).join(", ");
+      var hoursText = work + " · " + hhmm(hours.openMin) + " às " + hhmm(hours.closeMin);
+      document.querySelectorAll(".hero .info span").forEach(function (el) {
+        if (/\d{2}:\d{2}/.test(el.textContent))
+          el.childNodes.forEach(function (n) {
+            if (n.nodeType === 3 && /\d{2}:\d{2}/.test(n.textContent)) n.textContent = " " + hoursText;
+          });
+      });
+      var footerP = document.querySelector("footer p:not(.cond)");
+      if (footerP) {
+        var addr = (cfg.business && cfg.business.address) || "";
+        footerP.innerHTML = esc(hoursText) + " · com o Weverton" +
+          (addr ? "<br>" + esc(addr) : "");
+      }
+    }
+    if (site.footerText) {
+      var note = document.createElement("p");
+      note.textContent = site.footerText;
+      var footer = document.querySelector("footer");
+      if (footer) footer.appendChild(note);
+    }
+    /* WhatsApp */
+    var whats = String(site.whatsapp || "").replace(/\D/g, "");
+    if (whats) {
+      if (whats.length <= 11) whats = "55" + whats;
+      document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
+        a.href = a.href.replace(/wa\.me\/\d+/, "wa.me/" + whats);
+      });
+      window.WHATS = whats;
+    }
+    /* Calendário: link e abrir/pausar */
+    var frame = document.querySelector(".calendarframe");
+    var fallback = document.querySelector(".calendarfallback");
+    if (site.bookingActive === false) {
+      if (frame) frame.style.display = "none";
+      if (fallback) fallback.innerHTML =
+        "<strong>Marcações temporariamente pausadas.</strong> Chame no WhatsApp para agendar.";
+    } else if (site.bookingUrl) {
+      var widget = document.querySelector(".calendly-inline-widget");
+      var params = "?hide_gdpr_banner=1&background_color=14120e&text_color=f5efe2&primary_color=e8b73a";
+      if (widget) {
+        var current = widget.getAttribute("data-url") || "";
+        if (current.indexOf(site.bookingUrl) !== 0) {
+          widget.setAttribute("data-url", site.bookingUrl + params);
+          var iframe = widget.querySelector("iframe");
+          if (iframe) iframe.src = site.bookingUrl + params;
+          else if (window.Calendly && Calendly.initInlineWidget)
+            Calendly.initInlineWidget({ url: site.bookingUrl + params, parentElement: widget });
+        }
+      }
+      if (fallback) {
+        var link = fallback.querySelector("a");
+        if (link) link.href = site.bookingUrl;
+      }
+    }
+    /* Perguntas e respostas */
+    var faqSection = document.querySelector(".faq");
+    if (faqSection) {
+      var faqTitle = faqSection.parentNode.querySelector("h2");
+      if (faqTitle && c.faqTitle) goldTitleEl(faqTitle, c.faqTitle);
+      if (c.faqItems && c.faqItems.length)
+        faqSection.innerHTML = c.faqItems.map(function (item) {
+          return "<article><h3>" + esc(item.q) + "</h3><p>" + esc(item.a) + "</p></article>";
+        }).join("");
+    }
+    function goldTitleEl(el, text) {
+      var words = String(text).trim().split(/\s+/);
+      if (words.length > 1) {
+        var last = words.pop();
+        el.innerHTML = esc(words.join(" ")) + ' <span class="gold">' + esc(last) + "</span>";
+      } else el.textContent = text;
+    }
+    /* Indicar para um amigo */
+    var share = document.querySelector(".sharecard");
+    if (share) {
+      if (c.shareTitle) goldTitleEl(share.querySelector("h3"), c.shareTitle);
+      setText(".sharecard p", c.shareText);
+    }
+    /* Fotos enviadas pelo painel */
+    var photos = cfg.photos || [];
+    photos.forEach(function (ph) {
+      if (!ph.url) return;
+      if (ph.slot === "principal") {
+        var hero = document.querySelector(".hero .wrap");
+        if (hero && !document.getElementById("painel-foto-principal")) {
+          var img = document.createElement("img");
+          img.id = "painel-foto-principal";
+          img.src = ph.url;
+          img.alt = ph.caption || "Sérgio Barbearia";
+          img.setAttribute("style", "display:block;width:100%;max-height:420px;object-fit:cover;" +
+            "border-radius:24px;margin:18px 0 0;border:1px solid rgba(232,183,58,.38)");
+          hero.appendChild(img);
+        }
+      } else if (ph.slot && ph.slot.indexOf("corte-") === 0) {
+        var n = Number(ph.slot.replace("corte-", ""));
+        if (window.CUTS) {
+          var cut = CUTS.find(function (x) { return x.n === n; });
+          if (cut) { cut.img = ph.url; if (window.renderGrid) renderGrid(); }
+        }
+      }
+    });
+    var gallery = photos.filter(function (ph) { return ph.slot === "galeria" && ph.url; });
+    if (gallery.length && !document.getElementById("painel-galeria")) {
+      var section = document.createElement("section");
+      section.id = "painel-galeria";
+      section.setAttribute("aria-label", c.galleryTitle || "Fotos da barbearia");
+      section.innerHTML = "<h2>" + esc(c.galleryTitle || "Fotos da barbearia") + "</h2>" +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:16px">' +
+        gallery.map(function (ph) {
+          return '<figure style="margin:0"><img src="' + esc(ph.url) + '" alt="' +
+            esc(ph.caption || "Foto da Sérgio Barbearia") + '" loading="lazy" ' +
+            'style="width:100%;height:200px;object-fit:cover;border-radius:16px;display:block">' +
+            (ph.caption ? '<figcaption style="margin-top:6px;font-size:14px;opacity:.8">' +
+              esc(ph.caption) + "</figcaption>" : "") + "</figure>";
+        }).join("") + "</div>";
+      var faq = document.querySelector(".faq");
+      var anchor = faq ? faq.parentNode : document.querySelector("footer");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(section, anchor);
+    }
+  }
+  fetch(CONFIG_URL, { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("config"); return r.json(); })
+    .then(apply)
+    .catch(function () { /* sem ligação: página continua com o conteúdo dela */ });
+})();
+</script>
 </body>
 </html>
