@@ -316,6 +316,32 @@
   .reviews p,.sharecard p{color:var(--dim);margin:8px 0 0;max-width:620px}
   .reviews .bigbtn,.sharecard .bigbtn{margin-top:16px;max-width:520px}
   .sharecard{border-color:rgba(232,183,58,.45)}
+  /* Topo direto + barra fixa do celular */
+  .logo-name{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;
+    font-size:clamp(42px,11vw,64px);line-height:1;color:var(--gold)}
+  .logo-name span{color:var(--text);font-size:.62em}
+  .hero-services{margin:8px 0 0;font-weight:700;letter-spacing:.04em;color:var(--gold2);font-size:clamp(16px,4.4vw,20px)}
+  .hero h1{font-size:clamp(38px,8vw,58px);margin-top:14px}
+  .cta-main{display:flex;align-items:center;justify-content:center;max-width:520px;margin-top:20px;
+    padding:18px;border-radius:16px;background:var(--gold);color:var(--ink);text-decoration:none;
+    font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:700;line-height:1.1}
+  .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin-top:8px}
+  .cta-row a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+    border-radius:14px;text-decoration:none;font-weight:700;font-size:16px;padding:10px}
+  .cta-whats{background:var(--whats);color:#06280f}
+  .cta-map{border:2px solid rgba(232,183,58,.6);color:var(--gold2)}
+  .fixedbar{display:none}
+  @media(max-width:719px){
+    .floatwhats{display:none}
+    .fixedbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;
+      grid-template-columns:1.6fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+      background:rgba(12,11,9,.96);border-top:1px solid var(--border)}
+    .fixedbar a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;
+      text-decoration:none;font-weight:800;font-size:18px}
+    .fixedbar .fixed-book{background:var(--gold);color:var(--ink)}
+    .fixedbar .fixed-whats{background:var(--whats);color:#06280f}
+  }
+
   /* Cartão fidelidade */
   .loyaltycard{background:#141414;border:1px solid var(--gold);border-radius:var(--radius);padding:20px;margin-top:22px}
   .loyaltycard h2{margin:0;font-size:clamp(26px,6vw,34px);line-height:1.1;color:var(--gold)}
@@ -366,7 +392,9 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="kicker">Sérgio Barbearia · Área do cliente</p>
+    <p class="kicker">Área do cliente</p>
+    <div class="logo-name" id="logo-name">Sérgio <span>Barbearia</span></div>
+    <p class="hero-services">Cortes masculinos • Barba • Degradê</p>
     <h1>Marque seu <span class="gold">horário</span></h1>
     <p class="sub">É rapidinho, aqui mesmo, sem sair da página — e <strong>escolher um corte antes é opcional</strong>. Se já sabe o que quer, olhe os cortes aqui embaixo; se não, marque direto e decida com o barbeiro na hora.</p>
     <div class="optionalnote" role="note">
@@ -375,14 +403,15 @@
     </div>
     <div class="info">
       <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Seg a sáb · 09:00 às 20:30</span>
-      <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> R. Paulo Frontin, 845 · Alto Umuarama, Uberlândia</span>
+      <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> <span id="hero-address">R. Paulo Frontin, 845 - Alto Umuarama</span></span>
       <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 19M8.5 16 20 5"/></svg> Barbeiro: Weverton</span>
     </div>
-    <a class="herocta" href="#passo2">Marcar horário <small>ir direto ao calendário ↓</small></a>
-    <ol class="steps">
-      <li><a href="#passo2"><b>1</b> Marque seu horário<small>direto no calendário ↓</small></a></li>
-      <li><a href="#passo1"><b>2</b> Escolha um corte<small>opcional — só se quiser ↓</small></a></li>
-    </ol>
+    <a class="cta-main" href="#passo2">Agendar meu horário</a>
+    <div class="cta-row">
+      <a class="cta-whats" href="https://wa.me/5534993064499">WhatsApp</a>
+      <a class="cta-map" id="maps-link" target="_blank" rel="noreferrer"
+        href="https://www.google.com/maps/search/?api=1&amp;query=R.+Paulo+Frontin%2C+845+-+Alto+Umuarama">📍 Como chegar</a>
+    </div>
   </div>
 </header>
 
@@ -535,11 +564,18 @@
 
   <footer>
     <p class="cond">Sérgio Barbearia</p>
-    <p>Seg a sáb · 09:00 às 20:30 · com o Weverton<br>R. Paulo Frontin, 845 · Alto Umuarama · Uberlândia/MG</p>
+    <p>Seg a sáb · 09:00 às 20:30 · com o Weverton<br><span id="footer-address">R. Paulo Frontin, 845 - Alto Umuarama</span><br>
+    WhatsApp: <a href="https://wa.me/5534993064499" style="color:var(--gold2);font-weight:700">(34) 99306-4499</a></p>
   </footer>
 </main>
 
-<!-- WhatsApp flutuante -->
+<!-- Barra fixa do celular: agendar + WhatsApp sempre visíveis -->
+<nav class="fixedbar" aria-label="Agendar ou chamar no WhatsApp">
+  <a class="fixed-book" href="#passo2">Agendar agora</a>
+  <a class="fixed-whats" href="https://wa.me/5534993064499">WhatsApp</a>
+</nav>
+
+<!-- WhatsApp flutuante (telas maiores) -->
 <a class="floatwhats" id="floatwhats" href="https://wa.me/5534993064499" aria-label="Se preferir, marque pelo WhatsApp">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
   <span>Se preferir, marque por aqui</span>
@@ -922,7 +958,22 @@ renderAll();
   function apply(cfg) {
     var site = cfg.site || {}, c = site.content || {}, hours = cfg.hours || {};
     /* Textos */
-    setText(".hero .kicker", c.heroKicker);
+    setText(".hero .kicker", String(c.heroKicker || "").replace(/^Sérgio Barbearia\s*·\s*/, ""));
+    if (cfg.business && cfg.business.name) {
+      var logoParts = String(cfg.business.name).trim().split(/\s+/);
+      var logoEl = document.getElementById("logo-name");
+      if (logoEl && logoParts.length > 1)
+        logoEl.innerHTML = esc(logoParts[0]) + " <span>" + esc(logoParts.slice(1).join(" ")) + "</span>";
+      else if (logoEl) logoEl.textContent = cfg.business.name;
+    }
+    var address = site.address || (cfg.business && cfg.business.address) || "";
+    if (address) {
+      setText("#hero-address", address);
+      setText("#footer-address", address);
+      var maps = document.getElementById("maps-link");
+      if (maps) maps.href = "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(address);
+    }
     goldTitle(".hero h1", c.heroTitle);
     setText(".hero .sub", c.heroSubtitle);
     setText(".hero .optionalnote p", c.heroNote);
@@ -983,7 +1034,9 @@ renderAll();
     /* Horários exibidos */
     if (hours.openMin != null && hours.closeMin != null) {
       var days = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
-      var work = (hours.workDays || [1, 2, 3, 4, 5, 6]).map(function (d) { return days[d]; }).join(", ");
+      var wd = hours.workDays || [1, 2, 3, 4, 5, 6];
+      var work = wd.join(",") === "1,2,3,4,5,6" ? "Seg a sáb"
+        : wd.map(function (d) { return days[d]; }).join(", ");
       var hoursText = work + " · " + hhmm(hours.openMin) + " às " + hhmm(hours.closeMin);
       document.querySelectorAll(".hero .info span").forEach(function (el) {
         if (/\d{2}:\d{2}/.test(el.textContent))
@@ -993,9 +1046,16 @@ renderAll();
       });
       var footerP = document.querySelector("footer p:not(.cond)");
       if (footerP) {
-        var addr = (cfg.business && cfg.business.address) || "";
+        var addr = site.address || (cfg.business && cfg.business.address) || "";
+        var whatsDigits = String(site.whatsapp || "").replace(/\D/g, "");
+        var whatsShown = whatsDigits.length === 11
+          ? "(" + whatsDigits.slice(0, 2) + ") " + whatsDigits.slice(2, 7) + "-" + whatsDigits.slice(7)
+          : "(34) 99306-4499";
         footerP.innerHTML = esc(hoursText) + " · com o Weverton" +
-          (addr ? "<br>" + esc(addr) : "");
+          (addr ? "<br>" + esc(addr) : "") +
+          '<br>WhatsApp: <a href="https://wa.me/' +
+          (whatsDigits ? (whatsDigits.length <= 11 ? "55" + whatsDigits : whatsDigits) : "5534993064499") +
+          '" style="color:var(--gold2);font-weight:700">' + esc(whatsShown) + "</a>";
       }
     }
     if (site.footerText) {
