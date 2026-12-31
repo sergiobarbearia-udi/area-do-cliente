@@ -316,6 +316,16 @@
   .reviews p,.sharecard p{color:var(--dim);margin:8px 0 0;max-width:620px}
   .reviews .bigbtn,.sharecard .bigbtn{margin-top:16px;max-width:520px}
   .sharecard{border-color:rgba(232,183,58,.45)}
+  /* Cartão fidelidade */
+  .loyaltycard{background:#141414;border:1px solid var(--gold);border-radius:var(--radius);padding:20px;margin-top:22px}
+  .loyaltycard h2{margin:0;font-size:clamp(26px,6vw,34px);line-height:1.1;color:var(--gold)}
+  .loyaltycard p{color:var(--text);margin:12px 0 0;max-width:660px}
+  .loyaltycard .loyalty-note{font-size:14px;color:var(--muted);font-style:italic}
+  .loyalty-stamps{display:flex;gap:6px;margin-top:16px;max-width:520px}
+  .loyalty-stamps span{flex:1;aspect-ratio:1;max-width:44px;border-radius:50%;border:1px solid var(--gold);
+    color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .loyalty-stamps span.gift{background:var(--gold);color:var(--ink);font-size:18px}
+
 
   /* ---------- Folha do corte ---------- */
   .sheetwrap{position:fixed;inset:0;z-index:40;display:none}
@@ -377,6 +387,19 @@
 </header>
 
 <main class="wrap">
+
+  <!-- CARTÃO FIDELIDADE (editável no painel) -->
+  <section id="cartao-fidelidade" aria-label="Cartão fidelidade">
+    <div class="loyaltycard">
+      <h2 class="loyalty-title">🎁 Cartão Fidelidade Sérgio Barbearia</h2>
+      <div class="loyalty-text">
+        <p>Marque seu horário pelo site e acumule cortes no seu cartão fidelidade. A cada corte concluído, você ganha um carimbo. Ao completar 10 cortes, você recebe um presente misterioso!</p>
+        <p>Você recebe seu cartão no WhatsApp após cada corte e pode acompanhar quantos já acumulou.</p>
+      </div>
+      <p class="loyalty-note">Cortes somente com o barbeiro Weverton, marcados pelo site.</p>
+      <div class="loyalty-stamps" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="gift" aria-label="presente misterioso">🎁</span></div>
+    </div>
+  </section>
 
   <!-- CALENDÁRIO (logo após o topo) -->
   <section id="passo2" class="booking" aria-label="Marque seu horário">
@@ -912,6 +935,27 @@ renderAll();
     setText(".whatsnote", c.whatsNote);
     goldTitle("#passo1 .stephead h2", c.cutsTitle);
     setText("#passo1 .lead", c.cutsLead);
+    /* Cartão fidelidade: título/texto do painel; some se desligado/escondido */
+    var loyaltySection = document.getElementById("cartao-fidelidade");
+    if (loyaltySection) {
+      var loy = cfg.loyalty || {};
+      if (loy.enabled === false || loy.show === false || site.showLoyalty === false)
+        loyaltySection.style.display = "none";
+      else {
+        if (loy.title) setText("#cartao-fidelidade .loyalty-title", loy.title);
+        if (loy.text) {
+          var textBox = loyaltySection.querySelector(".loyalty-text");
+          if (textBox) textBox.innerHTML = String(loy.text).split(/\n\s*\n/)
+            .filter(function (t) { return t.trim(); })
+            .map(function (t) { return "<p>" + esc(t.trim()) + "</p>"; }).join("");
+        }
+        var noteEl = loyaltySection.querySelector(".loyalty-note");
+        if (noteEl) {
+          if (loy.note) { noteEl.textContent = loy.note; noteEl.style.display = ""; }
+          else if (loy.note === "") noteEl.style.display = "none";
+        }
+      }
+    }
     /* Promoção em destaque */
     if (cfg.promoText) {
       var promo = document.createElement("p");
@@ -1062,7 +1106,7 @@ renderAll();
        a página fica na ordem atual (nada some, nada quebra). */
     try {
       var order = (site.sectionOrder || []).filter(function (id) {
-        return ["marcacao", "cortes", "galeria", "avaliacoes", "perguntas", "indicacao"]
+        return ["fidelidade", "marcacao", "cortes", "galeria", "avaliacoes", "perguntas", "indicacao"]
           .indexOf(id) !== -1;
       });
       var sectionOf = function (sel) {
@@ -1070,6 +1114,7 @@ renderAll();
         return el ? (el.tagName === "SECTION" ? el : el.closest("section")) : null;
       };
       var byId = {
+        fidelidade: document.getElementById("cartao-fidelidade"),
         marcacao: document.getElementById("passo2"),
         cortes: document.getElementById("passo1"),
         galeria: document.getElementById("painel-galeria"),
