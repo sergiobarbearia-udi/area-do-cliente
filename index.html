@@ -218,6 +218,27 @@
   .pricelist .dots{flex:1;border-bottom:2px dotted var(--border);transform:translateY(-4px);min-width:16px}
   .pricelist .pval{font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:700;color:var(--gold2);white-space:nowrap;line-height:1}
 
+
+  .pricegroup{grid-column:1/-1;color:var(--gold);font-weight:800;font-size:19px;
+    margin:16px 0 2px}
+  .pricegroup:first-child{margin-top:4px}
+  /* ---------- Monte seu combo ---------- */
+  .combo{margin-top:22px;background:linear-gradient(160deg,#241d10,var(--surface) 55%);
+    border:1px solid rgba(232,183,58,.55);border-radius:var(--radius);padding:18px}
+  .combo h3{margin:0;font-size:30px;line-height:1.05;color:var(--gold)}
+  .combo .ctext{color:var(--dim);margin:8px 0 0;font-size:15.5px}
+  .combo-items{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .combo-item{border:1px solid var(--border);background:transparent;color:var(--text);
+    border-radius:999px;padding:12px 16px;font-size:15.5px;cursor:pointer;min-height:48px}
+  .combo-item.on{background:var(--gold);color:var(--ink);font-weight:800;border-color:var(--gold)}
+  .combo-total{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    margin-top:16px;padding:14px;background:rgba(245,197,24,.08);
+    border:1px solid rgba(232,183,58,.45);border-radius:14px;font-size:16px}
+  .combo-total b{color:var(--gold2);font-size:26px;white-space:nowrap}
+  .combo-chosen{color:var(--dim);font-size:14.5px;margin:10px 0 0;line-height:1.5}
+  .combo-actions{display:grid;gap:9px;margin-top:14px}
+  .combo-actions button{border:none;cursor:pointer;width:100%}
+
   /* ---------- Perguntas rápidas ---------- */
   .faq{display:grid;gap:10px;margin-top:16px}
   @media(min-width:720px){.faq{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -443,15 +464,40 @@
       <h3>Preços</h3>
       <p class="pnote">Confira antes de marcar. No calendário você só indica o serviço (cabelo, barba etc.), já com o preço — o estilo do corte pode decidir com o barbeiro na cadeira.</p>
       <ul class="pricelist">
+        <li class="pricegroup">✂️ Corte e barba</li>
         <li><span class="pname">Cabelo</span><span class="dots"></span><span class="pval">R$ 40</span></li>
-        <li><span class="pname">Cabelo e barba</span><span class="dots"></span><span class="pval">R$ 80</span></li>
-        <li><span class="pname">Sobrancelha</span><span class="dots"></span><span class="pval">R$ 20</span></li>
+        <li><span class="pname">Barba</span><span class="dots"></span><span class="pval">R$ 40</span></li>
+        <li class="pricegroup">⭐ Combos</li>
         <li><span class="pname">Cabelo e sobrancelha</span><span class="dots"></span><span class="pval">R$ 60</span></li>
+        <li><span class="pname">Cabelo e barba</span><span class="dots"></span><span class="pval">R$ 79,90</span></li>
         <li><span class="pname">Cabelo + barba + sobrancelha</span><span class="dots"></span><span class="pval">R$ 90</span></li>
-        <li><span class="pname">Selagem</span><span class="dots"></span><span class="pval">R$ 100</span></li>
-        <li><span class="pname">Nevou<small>descolorido</small></span><span class="dots"></span><span class="pval">R$ 150</span></li>
-        <li><span class="pname">Completo<small>cabelo, barba, sobrancelha e selagem</small></span><span class="dots"></span><span class="pval">R$ 200</span></li>
+        <li><span class="pname">Completo<small>cabelo, barba, sobrancelha e selagem</small></span><span class="dots"></span><span class="pval">R$ 199,90</span></li>
+        <li class="pricegroup">💈 Tratamentos</li>
+        <li><span class="pname">Tintura</span><span class="dots"></span><span class="pval">R$ 50</span></li>
+        <li><span class="pname">Alisamento/relaxamento</span><span class="dots"></span><span class="pval">R$ 60</span></li>
+        <li><span class="pname">Selagem</span><span class="dots"></span><span class="pval">R$ 99,90</span></li>
+        <li><span class="pname">Alisamento/relaxamento + corte</span><span class="dots"></span><span class="pval">R$ 99,90</span></li>
+        <li><span class="pname">Nevo/descolorido</span><span class="dots"></span><span class="pval">R$ 149,90</span></li>
+        <li class="pricegroup">✨ Sobrancelha e extras</li>
+        <li><span class="pname">Design de sobrancelhas<small>promoção</small></span><span class="dots"></span><span class="pval">R$ 19,90</span></li>
+        <li><span class="pname">Sobrancelha</span><span class="dots"></span><span class="pval">R$ 20</span></li>
+        <li><span class="pname">Remoção de pelos do nariz e orelhas com cera<small>promoção</small></span><span class="dots"></span><span class="pval">R$ 39,90</span></li>
       </ul>
+    </div>
+
+
+    <!-- MONTE SEU COMBO (editável no painel) -->
+    <div class="combo" id="monte-combo">
+      <h3 class="combo-title">⭐ Monte seu combo</h3>
+      <p class="ctext combo-text">Escolha os serviços que você quer e veja o total na hora. Sem desconto escondido: é só a soma dos valores.</p>
+      <div class="combo-items" id="combo-items"></div>
+      <div class="combo-total"><span>Total do seu combo</span><b id="combo-total">R$ 0,00</b></div>
+      <p class="combo-chosen" id="combo-chosen">Toque nos serviços para montar seu combo.</p>
+      <div class="combo-actions">
+        <button type="button" class="bigbtn btn-gold" id="combo-book">📅 Agendar com esse combo</button>
+        <a class="bigbtn btn-whats" id="combo-whats" target="_blank" rel="noreferrer"
+          href="https://wa.me/5534993064499">Enviar meu combo no WhatsApp</a>
+      </div>
     </div>
 
     <div class="optionalnote calnote" role="note">
@@ -922,6 +968,99 @@ document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeShee
 
 renderAll();
 </script>
+
+<script>
+/* Monte seu combo: soma os serviços escolhidos (sem desconto) e deixa a
+   escolha pronta para indicar no agendamento e/ou enviar no WhatsApp. */
+(function () {
+  var DEFAULT_ITEMS = [
+    { name: "Cabelo", price: 40 }, { name: "Barba", price: 40 },
+    { name: "Design de sobrancelhas (promoção)", price: 19.9 },
+    { name: "Sobrancelha", price: 20 },
+    { name: "Remoção de pelos do nariz e orelhas com cera (promoção)", price: 39.9 },
+    { name: "Tintura", price: 50 }, { name: "Alisamento/relaxamento", price: 60 },
+    { name: "Selagem", price: 99.9 }, { name: "Nevo/descolorido", price: 149.9 }
+  ];
+  var items = DEFAULT_ITEMS.slice();
+  var selected = {};
+  var whats = "5534993064499";
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function money(v) {
+    return "R$ " + (Number(v) || 0).toFixed(2).replace(".", ",");
+  }
+  function chosen() {
+    return items.filter(function (it, i) { return selected[i]; });
+  }
+  function total() {
+    return chosen().reduce(function (sum, it) { return sum + (Number(it.price) || 0); }, 0);
+  }
+  function comboText() {
+    var list = chosen();
+    if (!list.length) return "";
+    return "Combo montado no site: " +
+      list.map(function (it) { return it.name; }).join(" + ") +
+      " — total " + money(total());
+  }
+  function render() {
+    var box = document.getElementById("combo-items");
+    if (!box) return;
+    box.innerHTML = items.map(function (it, i) {
+      return '<button type="button" class="combo-item' + (selected[i] ? " on" : "") +
+        '" data-combo="' + i + '" aria-pressed="' + Boolean(selected[i]) + '">' +
+        (selected[i] ? "✓ " : "") + esc(it.name) + " · " + money(it.price) + "</button>";
+    }).join("");
+    document.getElementById("combo-total").textContent = money(total());
+    var list = chosen();
+    document.getElementById("combo-chosen").textContent = list.length
+      ? "Você escolheu: " + list.map(function (it) { return it.name; }).join(" + ") +
+        ". Ao marcar no calendário, indique esse combo na pergunta do serviço — ou envie pelo WhatsApp aqui embaixo."
+      : "Toque nos serviços para montar seu combo.";
+    var whatsBtn = document.getElementById("combo-whats");
+    if (whatsBtn) whatsBtn.href = "https://wa.me/" + whats + "?text=" +
+      encodeURIComponent(list.length
+        ? "Oi! Montei meu combo no site da Sérgio Barbearia: " + comboText() +
+          ". Quero agendar esse combo."
+        : "Oi! Quero montar um combo na Sérgio Barbearia.");
+  }
+  var box = document.getElementById("combo-items");
+  if (box) box.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-combo]");
+    if (!b) return;
+    var i = Number(b.getAttribute("data-combo"));
+    selected[i] = !selected[i];
+    render();
+  });
+  var book = document.getElementById("combo-book");
+  if (book) book.addEventListener("click", function () {
+    var line = document.getElementById("chosenline");
+    if (line && chosen().length)
+      line.textContent = "⭐ " + comboText() +
+        ". Na pergunta “Qual serviço você quer?” do calendário, escreva esse combo.";
+    var cal = document.querySelector(".calendarframe");
+    if (cal) cal.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  /* O painel chama isto com os serviços/preços atuais e os textos editados. */
+  window.renderComboFromPanel = function (cfg) {
+    var combo = (cfg && cfg.combo) || {};
+    var section = document.getElementById("monte-combo");
+    if (!section) return;
+    if (combo.show === false) { section.style.display = "none"; return; }
+    section.style.display = "";
+    if (combo.title) section.querySelector(".combo-title").textContent = combo.title;
+    if (combo.text) section.querySelector(".combo-text").textContent = combo.text;
+    var digits = String((cfg.site && cfg.site.whatsapp) || "").replace(/\D/g, "");
+    if (digits) whats = digits.length <= 11 ? "55" + digits : digits;
+    var fromPanel = (cfg.services || []).filter(function (sv) { return sv.inCombo; });
+    if (fromPanel.length) { items = fromPanel; selected = {}; }
+    render();
+  };
+  render();
+})();
+</script>
 <script>
 /* Ligação com o painel da Sérgio Barbearia: textos, preços, promoção, fotos,
    WhatsApp, horários e abrir/pausar marcações são editados no painel e
@@ -1020,15 +1159,28 @@ renderAll();
     /* Preços e serviços */
     var pricesBox = document.querySelector(".prices");
     if (pricesBox) {
-      if (site.showPrices === false) pricesBox.style.display = "none";
+      if (site.showPrices === false) {
+        pricesBox.style.display = "none";
+        if (window.renderComboFromPanel) window.renderComboFromPanel(cfg);
+      }
       else if (cfg.services && cfg.services.length) {
         var list = pricesBox.querySelector(".pricelist");
-        if (list) list.innerHTML = cfg.services.map(function (sv) {
-          var sub = sv.description ? "<small>" + esc(sv.description) + "</small>"
-            : (sv.promo ? "<small>promoção</small>" : "");
-          return '<li><span class="pname">' + esc(sv.name) + sub +
-            '</span><span class="dots"></span><span class="pval">' + money(sv.price) + "</span></li>";
-        }).join("");
+        if (list) {
+          var html = "", lastGroup = null;
+          cfg.services.forEach(function (sv) {
+            var group = sv.group || "";
+            if (group && group !== lastGroup) {
+              html += '<li class="pricegroup">' + esc(group) + "</li>";
+              lastGroup = group;
+            }
+            var sub = sv.description ? "<small>" + esc(sv.description) + "</small>"
+              : (sv.promo ? "<small>promoção</small>" : "");
+            html += '<li><span class="pname">' + esc(sv.name) + sub +
+              '</span><span class="dots"></span><span class="pval">' + money(sv.price) + "</span></li>";
+          });
+          list.innerHTML = html;
+        }
+        if (window.renderComboFromPanel) window.renderComboFromPanel(cfg);
       }
     }
     /* Horários exibidos */
